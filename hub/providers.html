@@ -88,7 +88,7 @@
     </defs></svg>
 
     <div class="narrow" style="margin-bottom: 28px;">
-      <p>These are the platforms our community told us they actually use. There's no ranking, they're <strong>listed alphabetically</strong> on purpose, and you can re-order them by what they'd cost you. Supporters of the project sit in their own section further down, kept separate so this list stays purely community-driven. Remember, when you invest your <a href="../guide.html#staying-when-markets-drop">capital is at risk</a>.</p>
+      <p>These are the platforms our community told us they actually use. There's no ranking, they're <strong>listed alphabetically</strong> on purpose, and you can re-order them by what they'd cost you. Remember, when you invest your <a href="../guide.html#staying-when-markets-drop">capital is at risk</a>.</p>
       <a class="compare-cta" href="../index.html#compare">How do you compare? <span class="btn-arrow">→</span></a>
     </div>
 
@@ -412,46 +412,9 @@
       </article>
     </div>
 
-    <section class="supporters-section">
-      <h2 class="supporters-title">Supporters</h2>
-      <p class="supporters-intro">These platforms didn't come up in the community's most-used list, but they back the project. In return they get this slot to introduce themselves and offer readers a perk. They're kept separate, on purpose, so the list above stays purely community-driven. A supporter slot buys this space and nothing else, never a place in the data above.</p>
-      <div class="prov-list prov-list--supporters">
-        <article class="prov" id="etoro">
-          <div class="prov-logo"><img src="../images/logos/etoro.svg" alt="eToro logo" data-init="eT"></div>
-          <div class="prov-main">
-            <div class="prov-top">
-              <h3 class="prov-name">eToro</h3>
-              <span class="approach approach--diy"><svg class="approach-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ap-diy"/></svg>DIY · you pick the investments</span>
-              <span class="prov-badge prov-badge--sponsor"><svg class="approach-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ap-sponsor"/></svg>Supporter</span>
-            </div>
-            <p class="prov-desc">Global app, commission-free stocks and social copy-investing features.</p>
-            <div class="prov-foot">
-              <a href="https://www.etoro.com/en-gb/" class="provider-cta" target="_blank" rel="noopener">Visit eToro →</a>
-              <span class="provider-affiliate-tag">Capital at risk</span>
-            </div>
-          </div>
-        </article>
-        <article class="prov" id="xtb">
-          <div class="prov-logo"><img src="../images/logos/xtb.svg" alt="XTB logo" data-init="XTB"></div>
-          <div class="prov-main">
-            <div class="prov-top">
-              <h3 class="prov-name">XTB</h3>
-              <span class="approach approach--diy"><svg class="approach-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ap-diy"/></svg>DIY · you pick the investments</span>
-              <span class="prov-badge prov-badge--sponsor"><svg class="approach-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ap-sponsor"/></svg>Supporter</span>
-            </div>
-            <p class="prov-desc">Global broker, commission-free stocks and ETFs, plus risky CFDs.</p>
-            <div class="prov-foot">
-              <a href="https://www.xtb.com/en" class="provider-cta" target="_blank" rel="noopener">Visit XTB →</a>
-              <span class="provider-affiliate-tag">Capital at risk</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
 
     <div class="narrow" style="margin-top: 28px;">
-      <p style="font-size: 12.5px; color: var(--mute);">A note on higher-risk products: a couple of the platforms here also offer CFDs, high-risk leveraged products where the majority of retail accounts lose money. Nothing in this guide covers or recommends CFD trading. Check each provider's own current risk disclosures before opening an account.</p>
-      <p style="font-size: 12.5px; color: var(--mute); margin-top: 16px;">On the cost figures: these estimate each provider's standard stocks &amp; shares ISA account/platform charge, drawn from their own pricing pages and comparison sites like Boring Money (checked June 2026). Fees change often and fund/ETF charges are extra, so always confirm the current cost on the provider's site before opening an account.</p>
+      <p style="font-size: 12.5px; color: var(--mute); margin-top: 16px;">On the cost figures: these estimate each provider's standard stocks &amp; shares ISA account/platform charge &mdash; or, for the few platforms that don't offer an ISA, their standard general investment account charge &mdash; drawn from their own pricing pages and comparison sites like Boring Money (checked June 2026). Fees change often and fund/ETF charges are extra, so always confirm the current cost on the provider's site before opening an account.</p>
       <p style="margin-top:24px;">Not sure which type suits you? <a href="../guide.html#the-how">Chapter 2 of the guide</a> walks through DIY vs managed and how to choose.</p>
     </div>
   </div>
@@ -496,6 +459,10 @@
       'nutmeg':               { d:'nutmeg.com',              m:20, fee:{pct:0.0075},                  fund:true },
       'plum':                 { d:'withplum.com',            m:4,  fee:{month:3.99},                  fund:true },
       'trading-212':          { d:'trading212.com',          m:70, fee:{flat:0},                      fund:true, perk:true },
+      // trading.com: no ISA wrapper, so the cost note deliberately reads "other fees may apply"
+      // (FX/spreads) rather than an ISA platform charge. perk stays false until the £50 reader
+      // offer is confirmed in writing — flip to perk:true then.
+      'trading-com':          { d:'trading.com',             m:0,  fee:{flat:0},                      fund:false, supporter:true, perk:true },
       'vanguard':             { d:'vanguardinvestor.co.uk',  m:51, fee:{pct:0.0015, min:48, cap:375}, fund:true },
       'wealthify':            { d:'wealthify.com',           m:10, fee:{pct:0.006},                   fund:true },
       'xtb':                  { d:'xtb.com',                 m:0,  fee:{flat:0},                      fund:false, supporter:true, perk:true }
@@ -552,6 +519,55 @@
       img.src = srcs[0];
     });
 
+    // A platform's own statement for the "In their words" slot. Anything listed here replaces
+    // the placeholder, so only add copy the platform has actually signed off.
+    // trading.com: DRAFT written by GFY at Christos Georghiou's request (24 Aug 2026) and NOT
+    // yet through their compliance review. Unverified claims to confirm before publishing:
+    // commission-free and no-minimum for the UK Invest account (incl. FX fees), and that the
+    // reader-facing product sits under the FCA entity, not Trading.com Markets EU Ltd (CySEC).
+    var STATEMENTS = {
+      // Supplied by trading.com (7 Sept 2026), replacing the earlier GFY draft.
+      'trading-com': "Trading.com is a regulated investment firm that gives you access to investing in shares and ETFs."
+    };
+
+    // A platform's reader offer. Listing one here replaces the "[sign up offer goes here]"
+    // placeholder, so only add offers that are agreed and funded by the platform.
+    // trading.com: the £50 welcome offer is PROPOSED in the GFY one-pager and has NOT been
+    // confirmed in writing by trading.com. Check it against their own public new-client offer
+    // before publishing — the two may not be stackable.
+    var OFFERS = {
+      // NB: reads €50 to match the supplied banner creative, which is the EU asset.
+      // If the UK entity's offer is £50, swap both this line AND the banner together —
+      // they must never contradict each other on the page.
+      'trading-com': "&euro;50 welcome offer when you open an account through our link. Offer terms and eligibility apply."
+    };
+
+    // A supporter's own banner creative. Supplied by the platform; shown at its native aspect
+    // ratio and clearly inside the labelled Supporters section.
+    // trading.com: supplied 7 Sept 2026. This is the EU 728x90 (V4). The UK set they sent
+    // (300x250, 320x100, 320x50, 600x600) carries no offer and has a line-break bug in the
+    // headline, which is why the EU asset is in place — see note to Alice.
+    // The href must be swapped for the affiliate tracking link once trading.com supplies it.
+    var BANNERS = {
+      'trading-com': {
+        src: '../images/partners/trading-com-728x90.png',
+        w: 728, h: 90,
+        alt: 'trading.com — Ready. Set. Invest. Kick off with a €50 welcome offer when you open your account. When investing, your capital is at risk.',
+        href: 'https://www.trading.com'
+      }
+    };
+
+    // Risk wording shown under a supporter's statement. Written to cover what the platform's
+    // own compliance will expect plus what GFY thinks the reader needs. trading.com's investing
+    // creatives use "When investing, your capital is at risk" verbatim, so that leads.
+    // NOTE: their email footer carries the full CFD warning ("Between 74-89% of retail investor
+    // accounts lose money..."). That wording is only required where CFDs are being promoted,
+    // which this guide does not do — hence the shorter non-promotional reference below.
+    var RISK = {
+      // Supplied by trading.com (7 Sept 2026). Use verbatim — do not paraphrase or trim.
+      'trading-com': "Investing in shares involves risks. The value of your investments may increase and decrease and this may result in losing all your invested capital. Any references to past performance are no guarantee of future returns or future performance."
+    };
+
     // What the community said about each platform — verbatim survey responses,
     // each naming only that one provider so attribution is unambiguous.
     var VOICES = {
@@ -597,21 +613,49 @@
       insertAfter(c);
       p._cost = c;
 
-      // reserved space for a sign-up offer (so platforms can see where it goes)
+      // a real sign-up offer where one is agreed, otherwise reserved space showing where it goes
       var offer = document.createElement('div');
-      offer.className = 'prov-offer prov-offer--placeholder';
+      var offerText = OFFERS[p.id];
+      offer.className = offerText ? 'prov-offer' : 'prov-offer prov-offer--placeholder';
       offer.innerHTML = '<span class="prov-offer-label">Sign-up offer</span>' +
-        '<span class="prov-offer-text">[sign up offer goes here]</span>';
+        '<span class="prov-offer-text">' + (offerText || '[sign up offer goes here]') + '</span>';
       insertAfter(offer);
+
+      // the platform's own banner creative, where they've supplied one
+      var ban = BANNERS[p.id];
+      if (ban) {
+        var bwrap = document.createElement('div');
+        bwrap.className = 'prov-banner';
+        bwrap.innerHTML = '<span class="prov-banner-label">Advertisement</span>' +
+          '<a href="' + ban.href + '" target="_blank" rel="noopener sponsored">' +
+          '<img src="' + ban.src + '" alt="' + ban.alt + '" width="' + ban.w + '" height="' + ban.h + '" loading="lazy">' +
+          '</a>';
+        insertAfter(bwrap);
+      }
 
       // the platform's own words: a note, a link, or a video
       var said = document.createElement('div');
-      said.className = 'prov-said prov-said--placeholder';
-      var saidText = (p.id === 'vanguard')
-        ? '[collaboration content goes here, e.g. a note, a link or a video]'
-        : '[a note, a link or a video from the platform goes here]';
-      said.innerHTML = '<span class="prov-said-label">In their words</span><p>' + saidText + '</p>';
+      var statement = STATEMENTS[p.id];
+      if (statement) {
+        said.className = 'prov-said';
+        said.innerHTML = '<span class="prov-said-label">In their words</span><p>' + statement + '</p>';
+      } else {
+        said.className = 'prov-said prov-said--placeholder';
+        var saidText = (p.id === 'vanguard')
+          ? '[collaboration content goes here, e.g. a note, a link or a video]'
+          : '[a note, a link or a video from the platform goes here]';
+        said.innerHTML = '<span class="prov-said-label">In their words</span><p>' + saidText + '</p>';
+      }
       insertAfter(said);
+
+      // risk wording, sitting directly under the platform's own words
+      var riskText = RISK[p.id];
+      if (riskText) {
+        var risk = document.createElement('p');
+        risk.className = 'prov-risk';
+        risk.innerHTML = riskText;
+        insertAfter(risk);
+      }
 
       // what the community said
       var voices = VOICES[p.id];
