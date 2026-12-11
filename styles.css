@@ -4912,3 +4912,12 @@ body.mobile-nav-open .nav { z-index: 100; }
   text-decoration: none; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
 }
 .share-btn:hover { background: var(--ink); color: var(--paper); }
+
+/* ===========================================================================
+   TEMP — hide the "Where you invest" / Invest now section from the live site.
+   Nothing is deleted; the page and all its content remain intact.
+   To bring it back, delete this whole block (and re-push).
+   =========================================================================== */
+.nav-menu li:has(a[href$="providers.html"]) { display: none !important; }
+a[href$="providers.html"] { display: none !important; }
+.cta-card:has(a[href$="providers.html"]) { display: none !important; }
