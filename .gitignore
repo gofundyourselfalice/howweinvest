@@ -26,7 +26,9 @@ MONETISATION_STRATEGY.md
 brand/
 outputs/
 
-# Internal spreadsheets & office temp files — not for the public site
+# Internal spreadsheets, documents & office temp files — not for the public site
 *.xlsx
 *.xls
+*.docx
+*.pdf
 .~lock.*#
